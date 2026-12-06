@@ -1,0 +1,30 @@
+name: Check Muller FB12
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # moi 5 phut (GitHub co the tre vai phut)
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Gui thong bao test?"
+        type: boolean
+        default: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run check
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          if [ "${{ inputs.test }}" = "true" ]; then
+            python check_fb12.py --test
+          else
+            python check_fb12.py
+          fi
