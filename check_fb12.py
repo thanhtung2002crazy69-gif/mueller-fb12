@@ -1,14 +1,14 @@
 """
-Chay 1 lan: kiem tra Muller co FB12 chua, neu co thi gui thong bao ntfy.
+Chay 1 lan: kiem tra Games Island co FB12 chua, neu co thi gui thong bao ntfy.
 GitHub Actions goi script nay moi ~5 phut.
 """
 import os
 import sys
 import urllib.request
 
-URL = "https://www.mueller.de/search/?q=dragon+ball+fusion+world"
-KEYWORDS = ["fusion world 12", "fb12", "reach the god"]
-CHECK_KEYWORD = "fusion world 11"  # san pham da co -> de biet script doc duoc trang
+URL = "https://games-island.eu/c/Kartenspiele/Dragon-Ball-TCG?Sortierung=6"
+KEYWORDS = ["(fb12)", "reach the god"]
+CHECK_KEYWORD = "dragonball super card game"  # san pham da co -> de biet script doc duoc trang
 NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "")
 
 HEADERS = {
@@ -43,7 +43,7 @@ def main():
     found = [k for k in KEYWORDS if k in html]
     if found:
         print(f"TIM THAY: {found}")
-        notify("Muller FB12 da len!", f"Tim thay {found} - bam de mo trang")
+        notify("FB12 da len Games Island!", f"Tim thay {found} - bam de mo trang")
         return
 
     if CHECK_KEYWORD not in html:
